@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>CITY BANK</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: #f4f7fb;
+                color: #333;
+            }
+            header {
+                background: #2a5298;
+                color: white;
+                padding: 15px 40px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+            nav {
+                display: flex;
+                align-items: center;
+            }
+            nav a {
+                color: white;
+                margin-left: 25px;
+                text-decoration: none;
+                font-weight: 500;
+                cursor: pointer;
+            }
+            nav a:hover {
+                text-decoration: underline;
+            }
+            /* Hero */
+            .hero {
+                background: linear-gradient(to right, #1e3c72, #2a5298);
+                color: white;
+                padding: 80px 40px;
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 42px;
+                margin-bottom: 20px;
+            }
+            .hero p {
+                font-size: 18px;
+                max-width: 600px;
+                margin: 0 auto 30px;
+            }
+            .btn {
+                background: white;
+                color: #2a5298;
+                padding: 12px 25px;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            .btn:hover {
+                background: #ddd;
+            }
+            /* Sections */
+            section {
+                padding: 60px 40px;
+                max-width: 1000px;
+                margin: auto;
+            }
+            section h3 {
+                font-size: 28px;
+                margin-bottom: 20px;
+                color: #2a5298;
+            }
+            footer {
+                background: #2a5298;
+                color: white;
+                text-align: center;
+                padding: 20px;
+                margin-top: 40px;
+            }
+            /* Slider */
+            .slides-container {
+                max-width: 700px;
+                margin: auto;
+                overflow: hidden;
+                position: relative;
+                height: 160px;
+            }
+            .slide {
+                display: none;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .slide.active {
+                display: block;
+            }
+            .slide h3 {
+                font-size: 26px;
+                margin-bottom: 10px;
+                color: #2a5298;
+            }
+            .slide p {
+                font-size: 16px;
+                color: #333;
+            }
+            .slider-buttons {
+                margin-top: 20px;
+            }
+            .slider-buttons button {
+                background: #2a5298;
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                margin: 0 5px;
+                border-radius: 50%;
+                font-size: 20px;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+            .slider-buttons button:hover {
+                background: #1e3c72;
+            }
+            /* Modal */
+            .modal {
+                height: 660px;
+                width: 550px;
+                background-color:#2A5298;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -2100px); /* hidden by default */
+                transition: transform 0.6s ease;
+                border-radius: 10px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+                padding: 30px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            h2 {
+                color: #fff;
+                margin-bottom: 20px;
+            }
+            form {
+                width: 100%;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 6px;
+                color: #fff;
+                font-weight: bold;
+            }
+            input[type="text"],
+            input[type="tel"],
+            input[type="password"] {
+                width: 100%;
+                padding: 10px;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+            }
+            #btn1,
+            #btn2 {
+                padding: 12px 24px;
+                margin: 10px 5px 0 5px;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            #btn1 {
+                background-color: #2980b9;
+                color: white;
+                width: 48%;
+            }
+            #btn2 {
+                background-color: #e74c3c;
+                color: white;
+                width: 48%;
+            }
+            #btn1:hover {
+                background-color: #1f6391;
+            }
+            #btn2:hover {
+                background-color: #c0392b;
+            }
+            .button-group {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+            .login-link {
+                margin-top: 20px;
+                text-align: center;
+            }
+            .login-link a {
+                color: #fff;
+                text-decoration: underline;
+                cursor: pointer;
+            }
+            .login-link a:hover {
+                color: #ddd;
+            }
+            /* Logo + User info */
+            .logo-section {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+            }
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            .user-pic {
+                width: 70px;
+                height: 70px;
+            }
+            #welcomeUser {
+                margin-left: 170px; 
+                font-size: 20px;
+                font-weight: 600;
+                color: #ffd700;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <div class="logo-section">
+                <div class="user-info" id="userInfo">
+                    <div class="user-pic"><img src="https://th.bing.com/th/id/R.92ecb7e48f152123d8cc39180197ff9a?rik=nteRJ%2ba%2bWzbf3Q&riu=http%3a%2f%2fitechcomputereducation.co.in%2fimg%2fitechlogo.png&ehk=xuBGGNbbSbeHHbi56j%2bgrK5txQA2S8DtljiXQCBvCmE%3d&risl=&pid=ImgRaw&r=0" height="70px"> </div>
+                    <span id="welcomeUser">Welcome, Guest</span>
+                </div>
+            </div>
+            <nav>
+                <a>Home</a>
+                <a  href="">About</a>
+                <a>Support</a>
+                <a id="LoginBtn">Login</a>
+                <a id="Register">Register</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <h2>Welcome to City-BANK</h2>
+            <p>Your trusted financial partner for secure, smart, and simple banking services.</p>
+            <button class="btn">Open an Account</button>
+        </div>
+
+        <section id="about">
+            <h3>About City- BANK</h3>
+            <p>I-Tech BANK is a modern digital banking institution dedicated to providing top-quality financial services.</p>
+            <p>With 24/7 support, intuitive mobile apps, and strong security, we aim to simplify your financial life.</p>
+        </section>
+
+        <section id="support">
+            <h3>Customer Support</h3>
+            <p>
+                Need help? Our support team is available around the clock to assist with your banking needs. 
+                Contact us via email at <strong>support@citybank.com</strong> or call us at <strong>+1 800 123 4567</strong>.
+            </p>
+        </section>
+
+        <section class="slider">
+            <div class="slides-container" id="slides">
+                <div class="slide active">
+                    <h3>Safe & Secure Banking</h3>
+                    <p>Your privacy and security are our top priorities.</p>
+                </div>
+                <div class="slide">
+                    <h3>24/7 Online Support</h3>
+                    <p>Get expert help anytime, anywhere.</p>
+                </div>
+                <div class="slide">
+                    <h3>Smart Savings Accounts</h3>
+                    <p>Grow your money with high-yield savings.</p>
+                </div>
+            </div>
+            <div class="slider-buttons">
+                <button onclick="changeSlide(-1)">&#10094;</button>
+                <button onclick="changeSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 CITY BANK. All rights reserved.</p>
+        </footer>
+
+        <!-- Register Modal -->
+        <div class="modal modal1">
+            <h2>Register - City-Bank</h2>
+            <form action="RegisterUser" method="post">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="Name" required />
+                </div>
+                <div class="form-group">
+                    <label for="phone">Account Number(5 Digit)</label>
+                    <input type="text" maxlength="5" minlength="5" id="phone" name="phone" pattern="[0-9]{5}" required /> 
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="regPassword" name="Pass" required />
+                </div>
+                <div class="button-group">
+                    <input type="submit" name="Submit" id="btn1" value="Register">
+                    <button type="button" id="btn2" class="CloseReg">Close</button>
+                </div>
+            </form>
+            <div class="login-link">
+                Already have an account? <a id="LoginBTN2">Login here</a>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal modal2">
+            <h2>Login - City-Bank</h2>
+            <form action="LoginUser" method="post">
+                <div class="form-group">
+                    <label for="account">Account number</label>
+                    <input type="text" id="account" name="account" required />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="Password1" required />
+                </div>
+                <div class="button-group">
+                    <input type="submit" name="Login" id="btn1" value="Login">
+                    <button type="button" id="btn2" class="Close">Close</button>
+                </div>
+            </form>
+            <div class="login-link">
+                Don’t have an account? <a id="RegisterBTN2">Register here</a>
+            </div>
+        </div>
+
+        <script>
+            // Register Modal
+            let btn = document.querySelector(".btn");
+            let modal1 = document.querySelector(".modal1");
+            let close1 = document.querySelector(".CloseReg");
+            let Register = document.querySelector("#Register");
+            let Register2 = document.querySelector("#RegisterBTN2");
+            let b = 0;
+
+            btn.addEventListener("click", function () {
+                modal1.style.transform = (b === 0) ? "translate(-50%, -50%)" : "translate(-50%, -2100px)";
+                b = 1 - b;
+            });
+            Register.addEventListener("click", function () {
+                modal1.style.transform = "translate(-50%, -50%)";
+                b = 1;
+            });
+            Register2.addEventListener("click", function () {
+                modal1.style.transform = "translate(-50%, -50%)";
+                modal2.style.transform = "translate(-50%, -2100px)";
+                b = 1;
+                i = 0;
+            });
+            close1.addEventListener("click", function () {
+                modal1.style.transform = "translate(-50%, -2100px)";
+                b = 0;
+            });
+
+            // Login Modal
+            let modal2 = document.querySelector(".modal2");
+            let Login = document.querySelector("#LoginBtn");
+            let close2 = document.querySelector(".Close");
+            let Login2 = document.querySelector("#LoginBTN2");
+            let i = 0;
+
+            Login.addEventListener("click", function () {
+                modal2.style.transform = (i === 0) ? "translate(-50%, -50%)" : "translate(-50%, -2100px)";
+                i = 1 - i;
+            });
+            Login2.addEventListener("click", function () {
+                modal2.style.transform = "translate(-50%, -50%)";
+                modal1.style.transform = "translate(-50%, -2100px)";
+                i = 1;
+                b = 0;
+            });
+            close2.addEventListener("click", function () {
+                modal2.style.transform = "translate(-50%, -2100px)";
+                i = 0;
+            });
+
+            // Slider
+            let currentSlide = 0;
+            const slides = document.querySelectorAll(".slide");
+            function showSlide(index) {
+                slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+            }
+            function changeSlide(n) {
+                currentSlide = (currentSlide + n + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+            setInterval(() => changeSlide(1), 5000);
+        </script>
+
+    </body>
+</html>
